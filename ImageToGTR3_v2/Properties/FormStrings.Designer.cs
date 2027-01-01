@@ -61,6 +61,15 @@ namespace ImageToZeppOS.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на ("Cancel" stops the whole conversion).
+        /// </summary>
+        internal static string Img_Convert_Error_CancelHint {
+            get {
+                return ResourceManager.GetString("Img_Convert_Error_CancelHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Image processing error.
         /// </summary>
         internal static string Img_Convert_Error_ReadErr {
@@ -75,6 +84,33 @@ namespace ImageToZeppOS.Properties {
         internal static string Img_Convert_Error_SaveImg {
             get {
                 return ResourceManager.GetString("Img_Convert_Error_SaveImg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Conversion cancelled. Files processed: {0} of {1}..
+        /// </summary>
+        internal static string Message_Convert_Cancelled {
+            get {
+                return ResourceManager.GetString("Message_Convert_Cancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Errors: {0}.
+        /// </summary>
+        internal static string Message_Convert_Errors {
+            get {
+                return ResourceManager.GetString("Message_Convert_Errors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на ... and {0} more.
+        /// </summary>
+        internal static string Message_Convert_MoreErrors {
+            get {
+                return ResourceManager.GetString("Message_Convert_MoreErrors", resourceCulture);
             }
         }
         

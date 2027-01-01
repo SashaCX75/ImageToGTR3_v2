@@ -1,0 +1,86 @@
+# Сборка и публикация ImageToZeppOS
+#
+# Выпуск новой версии:
+#   1. Изменить AssemblyVersion и AssemblyFileVersion в Properties/AssemblyInfo.cs, сделать commit и push.
+#   2. Создать и отправить тег с той же версией: git tag v5.0, затем git push origin v5.0
+# Релиз с архивом появится в разделе Releases.
+#
+# Ручной запуск (Actions -> Release -> Run workflow) только собирает архив, релиз не создается.
+# Архив можно скачать на странице запуска.
+
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*.*'
+
+permissions:
+  contents: write     # нужно для создания релиза
+
+defaults:
+  run:
+    shell: pwsh
+    working-directory: ImageToGTR3_v2
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          path: ImageToGTR3_v2
+
+      # Проект ZeppOS_Converter(VB) лежит в репозитории редактора циферблатов. Папка должна называться так же,
+      # как на компьютере разработчика: на нее ссылаются ImageToZeppOS.csproj и ImageToGTR3_v2.sln
+      - name: Checkout ZeppOS_Converter(VB)
+        uses: actions/checkout@v7
+        with:
+          repository: SashaCX75/Watch-face-editor-for-Amazfit-watch-on-ZeppOS
+          path: AmazFit_Editor_(Watch_Face_Type_GT3)
+          sparse-checkout: ZeppOS_Converter(VB)
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Restore packages
+        run: msbuild ImageToGTR3_v2.sln -t:Restore -p:RestorePackagesConfig=true -v:minimal -nologo
+
+      - name: Build
+        run: msbuild ImageToGTR3_v2.sln -p:Configuration=Release -v:minimal -nologo
+
+      - name: Pack
+        id: pack
+        run: |
+          $bin = 'ImageToGTR3_v2/bin/Release'
+          $v = [Reflection.AssemblyName]::GetAssemblyName((Resolve-Path "$bin/ImageToZeppOS.exe")).Version
+          $version = 'v' + $v.ToString($v.Build -gt 0 ? 3 : 2)
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $version) {
+            throw "Тег $env:GITHUB_REF_NAME не совпадает с версией программы $version (Properties/AssemblyInfo.cs)"
+          }
+
+          # Программа всегда запускается как 32-битная (Prefer32Bit), поэтому из библиотек ImageMagick нужна только x86.
+          # System.Windows.Forms и WindowsFormsIntegration входят в .NET Framework
+          $exclude = '*.pdb', '*.xml', 'Magick.Native-*-x64.dll', 'Magick.Native-*-arm64.dll',
+            'System.Windows.Forms.dll', 'WindowsFormsIntegration.dll'
+          New-Item output -ItemType Directory | Out-Null
+          Copy-Item "$bin/*" output -Recurse -Exclude $exclude
+
+          $zip = "ImageToZeppOS_$version.zip"
+          Compress-Archive output/* $zip
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: ImageToGTR3_v2/${{ steps.pack.outputs.zip }}
+          archive: false    # это уже zip
+
+      - name: Create release
+        if: github.ref_type == 'tag'
+        run: gh release create $env:GITHUB_REF_NAME ${{ steps.pack.outputs.zip }} --verify-tag --generate-notes --title "ImageToZeppOS $env:GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}

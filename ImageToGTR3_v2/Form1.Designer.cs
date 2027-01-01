@@ -44,6 +44,9 @@
             this.numericUpDown_colorCount = new System.Windows.Forms.NumericUpDown();
             this.button_Batch_TgaToPng = new System.Windows.Forms.Button();
             this.button_Batch_PngToTga = new System.Windows.Forms.Button();
+            this.button_Cancel = new System.Windows.Forms.Button();
+            this.label_PaletteDither = new System.Windows.Forms.Label();
+            this.comboBox_PaletteDither = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_colorCount)).BeginInit();
             this.SuspendLayout();
             // 
@@ -159,6 +162,32 @@
             this.button_Batch_PngToTga.UseVisualStyleBackColor = true;
             this.button_Batch_PngToTga.Click += new System.EventHandler(this.button_Batch_PngToTga_Click);
             // 
+            // button_Cancel
+            // 
+            resources.ApplyResources(this.button_Cancel, "button_Cancel");
+            this.button_Cancel.Name = "button_Cancel";
+            this.toolTip1.SetToolTip(this.button_Cancel, resources.GetString("button_Cancel.ToolTip"));
+            this.button_Cancel.UseVisualStyleBackColor = true;
+            this.button_Cancel.Click += new System.EventHandler(this.button_Cancel_Click);
+            // 
+            // label_PaletteDither
+            // 
+            resources.ApplyResources(this.label_PaletteDither, "label_PaletteDither");
+            this.label_PaletteDither.Name = "label_PaletteDither";
+            this.toolTip1.SetToolTip(this.label_PaletteDither, resources.GetString("label_PaletteDither.ToolTip"));
+            // 
+            // comboBox_PaletteDither
+            // 
+            resources.ApplyResources(this.comboBox_PaletteDither, "comboBox_PaletteDither");
+            this.comboBox_PaletteDither.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox_PaletteDither.FormattingEnabled = true;
+            this.comboBox_PaletteDither.Items.AddRange(new object[] {
+            resources.GetString("comboBox_PaletteDither.Items"),
+            resources.GetString("comboBox_PaletteDither.Items1"),
+            resources.GetString("comboBox_PaletteDither.Items2")});
+            this.comboBox_PaletteDither.Name = "comboBox_PaletteDither";
+            this.toolTip1.SetToolTip(this.comboBox_PaletteDither, resources.GetString("comboBox_PaletteDither.ToolTip"));
+            // 
             // Form1
             // 
             resources.ApplyResources(this, "$this");
@@ -176,6 +205,9 @@
             this.Controls.Add(this.progressBar1);
             this.Controls.Add(this.button_PngToTga);
             this.Controls.Add(this.button_TgaToPng);
+            this.Controls.Add(this.button_Cancel);
+            this.Controls.Add(this.label_PaletteDither);
+            this.Controls.Add(this.comboBox_PaletteDither);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -203,6 +235,9 @@
         private System.Windows.Forms.Button button_Batch_TgaToPng;
         private System.Windows.Forms.Button button_Batch_PngToTga;
         private System.Windows.Forms.CheckBox checkBox_externalConverter;
+        private System.Windows.Forms.Button button_Cancel;
+        private System.Windows.Forms.Label label_PaletteDither;
+        private System.Windows.Forms.ComboBox comboBox_PaletteDither;
     }
 }
 

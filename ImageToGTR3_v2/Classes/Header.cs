@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace ImageToZeppOS
 {
@@ -21,7 +20,9 @@ namespace ImageToZeppOS
         public int Width { get; }
         public int Height { get; }
 
-        public Header(byte[] streamBuffer, string fileNameFull = "", string targetFileName = "")
+        /// <param name="streamBuffer">Набор байт файла</param>
+        /// <param name="askSaveImage">Вызывается для файла неизвестного формата: сохранить изображение или прервать обработку файла</param>
+        public Header(byte[] streamBuffer, Func<bool> askSaveImage, string fileNameFull = "", string targetFileName = "")
         {
             _header = new byte[HeaderSize];
             Array.Copy(streamBuffer, 0, _header, 0, HeaderSize);
@@ -36,9 +37,7 @@ namespace ImageToZeppOS
 
             if (!(_header[1] == 0 && _header[2] == 2) && !(_header[1] == 1 && _header[2] == 1) && !(_header[1] == 1 && _header[2] == 9))
             {
-                if (MessageBox.Show(Properties.FormStrings.Img_Convert_Error_ReadErr + " \"" + Path.GetFileName(fileNameFull) + "\"." + Environment.NewLine +
-                                Properties.FormStrings.Img_Convert_Error_SaveImg, Properties.FormStrings.Message_Error_Caption,
-                                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                if (askSaveImage())
                 {
                     if ((_header[1] == (int)'P' && _header[2] == (int)'N' && _header[3] == (int)'G') ||
                         (_header[1] == (int)'p' && _header[2] == (int)'n' && _header[3] == (int)'g'))

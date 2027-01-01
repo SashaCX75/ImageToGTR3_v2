@@ -119,7 +119,7 @@
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>307, 280</value>
+    <value>307, 326</value>
   </data>
   <data name="label_version.ToolTip" xml:space="preserve">
     <value />
@@ -264,7 +264,7 @@
     <value>58, 17</value>
   </data>
   <data name="progressBar1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>285, 23</value>
+    <value>204, 23</value>
   </data>
   <data name="numericUpDown_colorCount.Size" type="System.Drawing.Size, System.Drawing">
     <value>57, 20</value>
@@ -3931,7 +3931,7 @@
     <value>194, 17</value>
   </data>
   <data name="button_Batch_TgaToPng.Location" type="System.Drawing.Point, System.Drawing">
-    <value>12, 200</value>
+    <value>12, 246</value>
   </data>
   <data name="&gt;&gt;checkBox_oldAlgorithm.ZOrder" xml:space="preserve">
     <value>3</value>
@@ -4045,7 +4045,7 @@
     <value>11</value>
   </data>
   <data name="button_Batch_PngToTga.Location" type="System.Drawing.Point, System.Drawing">
-    <value>12, 229</value>
+    <value>12, 275</value>
   </data>
   <data name="&gt;&gt;checkBox_newAlgorithm.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -4056,4 +4056,103 @@
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <data name="button_Cancel.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="button_Cancel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>222, 41</value>
+  </data>
+  <data name="button_Cancel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 23</value>
+  </data>
+  <data name="button_Cancel.TabIndex" type="System.Int32, mscorlib">
+    <value>25</value>
+  </data>
+  <data name="button_Cancel.Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="button_Cancel.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="button_Cancel.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;button_Cancel.Name" xml:space="preserve">
+    <value>button_Cancel</value>
+  </data>
+  <data name="&gt;&gt;button_Cancel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;button_Cancel.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;button_Cancel.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="label_PaletteDither.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label_PaletteDither.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label_PaletteDither.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 196</value>
+  </data>
+  <data name="label_PaletteDither.Size" type="System.Drawing.Size, System.Drawing">
+    <value>145, 13</value>
+  </data>
+  <data name="label_PaletteDither.TabIndex" type="System.Int32, mscorlib">
+    <value>26</value>
+  </data>
+  <data name="label_PaletteDither.Text" xml:space="preserve">
+    <value>Palette conversion algorithm:</value>
+  </data>
+  <data name="label_PaletteDither.ToolTip" xml:space="preserve">
+    <value>Used for images that are saved with a color palette</value>
+  </data>
+  <data name="&gt;&gt;label_PaletteDither.Name" xml:space="preserve">
+    <value>label_PaletteDither</value>
+  </data>
+  <data name="&gt;&gt;label_PaletteDither.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_PaletteDither.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;label_PaletteDither.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="comboBox_PaletteDither.Items" xml:space="preserve">
+    <value>Riemersma dithering</value>
+  </data>
+  <data name="comboBox_PaletteDither.Items1" xml:space="preserve">
+    <value>No dithering (poor for gradients)</value>
+  </data>
+  <data name="comboBox_PaletteDither.Items2" xml:space="preserve">
+    <value>Floyd-Steinberg dithering</value>
+  </data>
+  <data name="comboBox_PaletteDither.Location" type="System.Drawing.Point, System.Drawing">
+    <value>12, 213</value>
+  </data>
+  <data name="comboBox_PaletteDither.Size" type="System.Drawing.Size, System.Drawing">
+    <value>285, 21</value>
+  </data>
+  <data name="comboBox_PaletteDither.TabIndex" type="System.Int32, mscorlib">
+    <value>27</value>
+  </data>
+  <data name="comboBox_PaletteDither.ToolTip" xml:space="preserve">
+    <value>Used for images that are saved with a color palette</value>
+  </data>
+  <data name="&gt;&gt;comboBox_PaletteDither.Name" xml:space="preserve">
+    <value>comboBox_PaletteDither</value>
+  </data>
+  <data name="&gt;&gt;comboBox_PaletteDither.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;comboBox_PaletteDither.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;comboBox_PaletteDither.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
 </root>
