@@ -94,7 +94,7 @@ namespace ImageToZeppOS
             }
             catch (Exception exp) when (!(exp is OperationCanceledException))
             {
-                ReportError("Не верный формат исходного файла", exp);
+                ReportError(Properties.FormStrings.Img_Convert_Error_WrongImg, exp);
             }
             return "";
         }
@@ -192,7 +192,7 @@ namespace ImageToZeppOS
             }
             catch (Exception exp) when (!(exp is OperationCanceledException))
             {
-                ReportError("Не верный формат исходного файла", exp);
+                ReportError(Properties.FormStrings.Img_Convert_Error_WrongImg, exp);
             }
             finally
             {
@@ -238,7 +238,7 @@ namespace ImageToZeppOS
             }
             if (image.ColorSpace != ColorSpace.sRGB || image.ChannelCount != 4)
             {
-                ReportError("Изображение не должно быть монохромным и должно быть в формате 32bit", null);
+                ReportError(Properties.FormStrings.Img_Convert_Error_Not32bit, null);
                 return null;
             }
 
@@ -324,7 +324,7 @@ namespace ImageToZeppOS
                     image.ColorType = ColorType.Palette;
                     if (image.ColorSpace != ColorSpace.sRGB)
                     {
-                        ReportError("Изображение не должно быть монохромным и должно быть в формате 32bit", null);
+                        ReportError(Properties.FormStrings.Img_Convert_Error_Not32bit, null);
                         return null;
                     }
                 }

@@ -120,11 +120,20 @@
   <data name="Img_Convert_Error_CancelHint" xml:space="preserve">
     <value>("Cancel" stops the whole conversion)</value>
   </data>
+  <data name="Img_Convert_Error_NoPalette" xml:space="preserve">
+    <value>Missing color map</value>
+  </data>
+  <data name="Img_Convert_Error_Not32bit" xml:space="preserve">
+    <value>The image must not be monochrome and must be in 32bit format</value>
+  </data>
   <data name="Img_Convert_Error_ReadErr" xml:space="preserve">
     <value>Image processing error</value>
   </data>
   <data name="Img_Convert_Error_SaveImg" xml:space="preserve">
     <value>Trying to save the image?</value>
+  </data>
+  <data name="Img_Convert_Error_WrongImg" xml:space="preserve">
+    <value>Incorrect source file format</value>
   </data>
   <data name="Message_Convert_Cancelled" xml:space="preserve">
     <value>Conversion cancelled. Files processed: {0} of {1}.</value>

@@ -49,29 +49,19 @@ jobs:
       - name: Restore packages
         run: msbuild ImageToGTR3_v2.sln -t:Restore -p:RestorePackagesConfig=true -v:minimal -nologo
 
+      # Портативную версию и zip собирает сам проект, как при публикации из Visual Studio (ImageToZeppOS.csproj, PublishPortable)
       - name: Build
-        run: msbuild ImageToGTR3_v2.sln -p:Configuration=Release -v:minimal -nologo
+        run: msbuild ImageToGTR3_v2/ImageToZeppOS.csproj -t:Publish -p:Configuration=Release -v:minimal -nologo
 
-      - name: Pack
+      - name: Check version
         id: pack
         run: |
-          $bin = 'ImageToGTR3_v2/bin/Release'
-          $v = [Reflection.AssemblyName]::GetAssemblyName((Resolve-Path "$bin/ImageToZeppOS.exe")).Version
-          $version = 'v' + $v.ToString($v.Build -gt 0 ? 3 : 2)
+          $zip = Get-Item ImageToGTR3_v2/publish/ImageToZeppOS_v*.zip
+          $version = $zip.BaseName -replace '^ImageToZeppOS_'
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $version) {
             throw "Тег $env:GITHUB_REF_NAME не совпадает с версией программы $version (Properties/AssemblyInfo.cs)"
           }
-
-          # Программа всегда запускается как 32-битная (Prefer32Bit), поэтому из библиотек ImageMagick нужна только x86.
-          # System.Windows.Forms и WindowsFormsIntegration входят в .NET Framework
-          $exclude = '*.pdb', '*.xml', 'Magick.Native-*-x64.dll', 'Magick.Native-*-arm64.dll',
-            'System.Windows.Forms.dll', 'WindowsFormsIntegration.dll'
-          New-Item output -ItemType Directory | Out-Null
-          Copy-Item "$bin/*" output -Recurse -Exclude $exclude
-
-          $zip = "ImageToZeppOS_$version.zip"
-          Compress-Archive output/* $zip
-          "zip=$zip" >> $env:GITHUB_OUTPUT
+          "zip=ImageToGTR3_v2/publish/$($zip.Name)" >> $env:GITHUB_OUTPUT
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7

@@ -70,6 +70,24 @@ namespace ImageToZeppOS.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Missing color map.
+        /// </summary>
+        internal static string Img_Convert_Error_NoPalette {
+            get {
+                return ResourceManager.GetString("Img_Convert_Error_NoPalette", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The image must not be monochrome and must be in 32bit format.
+        /// </summary>
+        internal static string Img_Convert_Error_Not32bit {
+            get {
+                return ResourceManager.GetString("Img_Convert_Error_Not32bit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Image processing error.
         /// </summary>
         internal static string Img_Convert_Error_ReadErr {
@@ -84,6 +102,15 @@ namespace ImageToZeppOS.Properties {
         internal static string Img_Convert_Error_SaveImg {
             get {
                 return ResourceManager.GetString("Img_Convert_Error_SaveImg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Incorrect source file format.
+        /// </summary>
+        internal static string Img_Convert_Error_WrongImg {
+            get {
+                return ResourceManager.GetString("Img_Convert_Error_WrongImg", resourceCulture);
             }
         }
         

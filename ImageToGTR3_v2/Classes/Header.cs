@@ -50,7 +50,7 @@ namespace ImageToZeppOS
                 }
                 else
                 {
-                    throw new Exception("Отсутствует карта цветов");
+                    throw new Exception(Properties.FormStrings.Img_Convert_Error_NoPalette);
                 }
             }
         }

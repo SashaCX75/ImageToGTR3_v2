@@ -16,7 +16,7 @@
     </NuGetPackageImportStamp>
     <TargetFrameworkProfile />
     <IsWebBootstrapper>false</IsWebBootstrapper>
-    <PublishUrl>publish\</PublishUrl>
+    <PublishUrl>ClickOnce\publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
     <UpdateEnabled>false</UpdateEnabled>
@@ -25,11 +25,22 @@
     <UpdateIntervalUnits>Days</UpdateIntervalUnits>
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
-    <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <MapFileExtensions>false</MapFileExtensions>
+    <OpenBrowserOnPublish>false</OpenBrowserOnPublish>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>5.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
-    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>false</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoWin32Manifest>false</NoWin32Manifest>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -140,7 +151,11 @@
     <EmbeddedResource Include="Form1.ru.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Form1.uk.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\FormStrings.ru.resx" />
+    <EmbeddedResource Include="Properties\FormStrings.uk.resx" />
     <EmbeddedResource Include="Properties\FormStrings.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>FormStrings.Designer.cs</LastGenOutput>
@@ -190,6 +205,28 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <PublishFile Include="Magick.Native-Q16-arm64.dll">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Magick.Native-Q16-x64.dll">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\AmazFit_Editor_%28Watch_Face_Type_GT3%29\ZeppOS_Converter%28VB%29\ZeppOS_Converter%28VB%29.vbproj">
       <Project>{cc433204-d5e8-4108-b389-b47a79b22dac}</Project>
       <Name>ZeppOS_Converter%28VB%29</Name>
@@ -197,6 +234,54 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Magick.NET-Q16-AnyCPU.15.1.2\build\netstandard20\Magick.NET-Q16-AnyCPU.targets" Condition="Exists('..\packages\Magick.NET-Q16-AnyCPU.15.1.2\build\netstandard20\Magick.NET-Q16-AnyCPU.targets')" />
+  <!-- После сборки все dll лежат в папке Libs рядом с программой. Где их искать, указано в App.config (probing) -->
+  <Target Name="SatellitesToLibs" BeforeTargets="CopyFilesToOutputDirectory">
+    <!-- перевод рядом с программой мог остаться от старых сборок, программа загрузила бы его вместо нового -->
+    <RemoveDir Directories="@(IntermediateSatelliteAssembliesWithTargetPath->'$(OutDir)%(Culture)')" />
+    <ItemGroup>
+      <IntermediateSatelliteAssembliesWithTargetPath>
+        <Culture>Libs\%(IntermediateSatelliteAssembliesWithTargetPath.Culture)</Culture>
+      </IntermediateSatelliteAssembliesWithTargetPath>
+    </ItemGroup>
+  </Target>
+  <Target Name="MoveLibs" AfterTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <LibFile Include="$(OutDir)*.dll;$(OutDir)*.xml;$(OutDir)*.pdb" Exclude="$(OutDir)$(TargetName).pdb" />
+    </ItemGroup>
+    <Move SourceFiles="@(LibFile)" DestinationFolder="$(OutDir)Libs" />
+    <ItemGroup>
+      <FileWrites Include="$(OutDir)Libs\**\*" />
+    </ItemGroup>
+  </Target>
+  <!-- Публикация (кнопка в Visual Studio или msbuild -t:Publish) создает в папке publish портативную версию: папку
+       с программой и такой же zip. Visual Studio всегда делает еще и установщик, он попадает в ClickOnce\publish
+       (папки внутри bin и obj Visual Studio не принимает).
+       Состав файлов берется из установщика, лишние файлы исключаются через PublishFile -->
+  <Target Name="CleanPublishDir" BeforeTargets="BeforePublish">
+    <RemoveDir Directories="$(OutputPath)app.publish\Application Files" />
+  </Target>
+  <Target Name="PublishPortable" AfterTargets="AfterPublish">
+    <GetAssemblyIdentity AssemblyFiles="@(IntermediateAssembly)">
+      <Output TaskParameter="Assemblies" ItemName="PortableAssembly" />
+    </GetAssemblyIdentity>
+    <PropertyGroup>
+      <PortableVersion>%(PortableAssembly.Version)</PortableVersion>
+      <PortableVersionFields>2</PortableVersionFields>
+      <PortableVersionFields Condition="$([System.Version]::Parse('$(PortableVersion)').Build) &gt; 0">3</PortableVersionFields>
+      <PortableVersion>$([System.Version]::Parse('$(PortableVersion)').ToString($(PortableVersionFields)))</PortableVersion>
+      <PortableDir>$(MSBuildProjectDirectory)\publish\$(AssemblyName)_v$(PortableVersion)</PortableDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <PortableFile Include="$(_DeploymentApplicationDir)**\*" Exclude="$(_DeploymentApplicationDir)*.manifest;$(_DeploymentApplicationDir)*.ico" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PortableDir)" />
+    <Copy Condition="'%(PortableFile.Extension)' == '.dll'" SourceFiles="@(PortableFile)" DestinationFiles="@(PortableFile->'$(PortableDir)\Libs\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy Condition="'%(PortableFile.Extension)' != '.dll'" SourceFiles="@(PortableFile)" DestinationFiles="@(PortableFile->'$(PortableDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Error Condition="!Exists('$(PortableDir)\$(TargetFileName)')" Text="Портативная версия не создана: в $(PortableDir) нет $(TargetFileName)" />
+    <ZipDirectory SourceDirectory="$(PortableDir)" DestinationFile="$(PortableDir).zip" Overwrite="true" />
+    <Message Importance="high" Text="Портативная версия: $(PortableDir).zip" />
+    <Exec Condition="'$(BuildingInsideVisualStudio)' == 'true'" Command="explorer.exe &quot;$(MSBuildProjectDirectory)\publish&quot;" IgnoreExitCode="true" />
+  </Target>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>Данный проект ссылается на пакеты NuGet, отсутствующие на этом компьютере. Используйте восстановление пакетов NuGet, чтобы скачать их.  Дополнительную информацию см. по адресу: http://go.microsoft.com/fwlink/?LinkID=322105. Отсутствует следующий файл: {0}.</ErrorText>
